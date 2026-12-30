@@ -12,7 +12,7 @@
 | cash | 517 | 283 | 35.4% |
 | change | 500 | 300 | 37.5% |
 
-_Your conclusion:_
+**Conclusion:** A third of the answers should be blank, and tax is missing on 56% of receipts. The system must be able to say "not printed" and score that answer too.
 
 ## Do the labels add up?
 
@@ -30,7 +30,7 @@ _Your conclusion:_
 
 We put 3521 wrong totals into the bill sum. Accepting any printed amount as the gap passed 9.1% of them. Requiring a labelled charge passed 0.4%.
 
-_Your conclusion:_
+**Conclusion:** Of the bills that can be tested, 89% add up, but many only after a service charge or discount. Arithmetic is a useful check if it allows named charges only. Accepting any printed amount as the gap would let 9.1% of wrong totals through.
 
 ## Label problems (leads to check by eye)
 
@@ -62,7 +62,7 @@ _Your conclusion:_
 | 670 | total | Total Rp. 200.000 | menu.price |
 | 685 | cash | T-CASH 29,500 | total.emoneyprice |
 
-_Your conclusion:_
+**Conclusion:** Some labels are incomplete, for example receipt 490, where the total is printed but labelled as something else. A few errors are therefore not the fault of the model. Labels are still scored as published.
 
 ## Split
 
