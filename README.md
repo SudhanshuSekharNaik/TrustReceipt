@@ -3,6 +3,8 @@
 Reads five amounts from a receipt photo, gives each one a confidence from 0 to 1, and sends the doubtful ones to a person.
 Built for the Yavar Labs assignment "Know when you are wrong", on CORD v2.
 
+**Read first:** [report (3 pages, PDF)](report/TrustReceipt_report.pdf), [architecture](docs/architecture.md), [AI-use note](AI_USE.md).
+
 ## Main result
 
 The test set was opened once, after everything was frozen (code `7939ed8bbca6`). 100 receipts, 500 answers per set.
