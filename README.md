@@ -38,6 +38,19 @@ python predict.py --images <folder> --out predictions.csv
 Needs one GPU with 16 GB (peak 9 GB on a T4, about 10 seconds per receipt plus OCR). It also runs on a CPU, much more slowly.
 The first run downloads the open model, about 9 GB. No paid service is called.
 
+Try it on the made-up receipts in [`samples/`](samples/README.md):
+
+```bash
+python predict.py --images samples --out sample_predictions.csv
+```
+
+An image that cannot be opened gives five blanks with confidence 0, which go to a person.
+
+## Demo
+
+[`notebooks/demo.ipynb`](notebooks/demo.ipynb) opens a small page where you upload a photo and see the values, the confidences, the
+decision and what each check says. Run it on Kaggle or Colab with a T4 GPU. Its public link works only while the notebook runs.
+
 ## Rebuild the results table
 
 | Command | What it does | Needs |
@@ -46,7 +59,9 @@ The first run downloads the open model, about 9 GB. No paid service is called.
 | `python reproduce.py` | reads the test receipts again, clean and stressed | 16 GB GPU, about 1 hour |
 | `python reproduce.py --scratch` | also refits the confidence model and the thresholds | 16 GB GPU, about 4 hours |
 
-Results of the last two go to `reproduced/`. Small differences in the last digits are possible on other hardware.
+Results of the last two go to `reproduced/`. On other hardware or library versions the OCR can read a character
+differently, so a few confidences may change noticeably. In a fresh install on a T4, `--quick` gave the submitted table exactly. All 25
+values we re-read with `predict.py` were the same, and 2 of 25 confidences moved, one from 0.975 to 0.595.
 
 ## How it works
 
@@ -69,7 +84,8 @@ The baseline is the probability of the first token of each value.
 | `src/bootstrap.py`, `src/metrics.py`, `src/final.py`, `src/table.py` | intervals, metrics, freezing and scoring |
 | `artifacts/` | fitted model, thresholds, ablation models, split and the frozen manifest |
 | `predictions/` | the four CSV files |
-| `notebooks/` | the runs as they happened, with their outputs, and the two Kaggle notebooks that read receipts on a GPU |
+| `notebooks/` | the runs as they happened, with their outputs, the two Kaggle notebooks that read receipts on a GPU, the demo and the fresh-install check |
+| `samples/` | four made-up receipts with their correct answers |
 | `report/` | results table, dataset notes, accepted errors and figures |
 
 `read_part.py` and `try_prompts.py` were used in the first notebook to read train receipts and compare prompts.
