@@ -110,4 +110,4 @@ If either model saw CORD in training, accuracy and confidence may look better he
   ([2611.18865](https://arxiv.org/abs/2611.18865)), and per-field selective risk control ([2608.14639](https://arxiv.org/abs/2608.14639)).
   No code was copied from them.
 - No employer or client code or data was used.
-- AI tools were used. See the AI-use note and `AI_USE_LOG.md`.
+- AI tools were used. See [`AI_USE.md`](AI_USE.md).
