@@ -65,6 +65,11 @@ values we re-read with `predict.py` were the same, and 2 of 25 confidences moved
 
 ## How it works
 
+![Architecture](docs/architecture.png)
+
+Blue: existing models, used unchanged. Orange: written for this project. Details: [docs/architecture.md](docs/architecture.md).
+
+
 1. **Reading A** gives the five values. Every confidence method scores these same values.
 2. **Evidence:** the model's token probabilities, a second transcription by the same model (Reading B), an independent OCR, and
    whether the amounts add up.
