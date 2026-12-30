@@ -1,0 +1,18 @@
+{
+ "run_key": "Qwen3-VL-4B-Instruct-half-5dcd5c63",
+ "prompt": "both",
+ "extractor": {
+  "model": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "precision": "half",
+  "max_pixels": 1000000,
+  "max_new_tokens": {
+   "A": 128,
+   "B": 320
+  }
+ },
+ "accuracy_R": 0.952,
+ "accuracy_C": 0.9366666666666666,
+ "wrong_in_C": 190,
+ "b_usable_C": 565
+}

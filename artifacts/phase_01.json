@@ -1,0 +1,2484 @@
+{
+ "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+ "missing": {
+  "subtotal": {
+   "present": 530,
+   "missing": 270,
+   "missing_pct": 33.75
+  },
+  "tax": {
+   "present": 352,
+   "missing": 448,
+   "missing_pct": 56.0
+  },
+  "total": {
+   "present": 779,
+   "missing": 21,
+   "missing_pct": 2.625
+  },
+  "cash": {
+   "present": 517,
+   "missing": 283,
+   "missing_pct": 35.375
+  },
+  "change": {
+   "present": 500,
+   "missing": 300,
+   "missing_pct": 37.5
+  }
+ },
+ "bill": {
+  "does not add up": 57,
+  "adds up with service": 80,
+  "adds up": 369,
+  "adds up with several": 8,
+  "untestable": 278,
+  "adds up with discount": 8
+ },
+ "payment": {
+  "untestable": 368,
+  "adds up": 418,
+  "does not add up": 14
+ },
+ "rescue": {
+  "wrong_totals_tried": 3521,
+  "loose_rule_accepts": 321,
+  "named_rule_accepts": 13
+ },
+ "incomplete": [
+  {
+   "receipt": 132,
+   "field": "cash",
+   "row": "TOTAL BAYAR 117,999.00",
+   "labelled_as": [
+    "total.creditcardprice"
+   ]
+  },
+  {
+   "receipt": 137,
+   "field": "cash",
+   "row": "TOTAL BAYAR 88,000.00",
+   "labelled_as": [
+    "total.creditcardprice"
+   ]
+  },
+  {
+   "receipt": 182,
+   "field": "cash",
+   "row": "T-CASH DISC 4,500",
+   "labelled_as": [
+    "total.total_etc"
+   ]
+  },
+  {
+   "receipt": 182,
+   "field": "cash",
+   "row": "T-CASH 18,000",
+   "labelled_as": [
+    "total.emoneyprice"
+   ]
+  },
+  {
+   "receipt": 216,
+   "field": "cash",
+   "row": "T-CASH 23.000",
+   "labelled_as": [
+    "total.emoneyprice"
+   ]
+  },
+  {
+   "receipt": 241,
+   "field": "cash",
+   "row": "Sisa Bayar 500",
+   "labelled_as": [
+    "total.changeprice"
+   ]
+  },
+  {
+   "receipt": 250,
+   "field": "subtotal",
+   "row": "Sub Total 15000",
+   "labelled_as": [
+    "total.total_price"
+   ]
+  },
+  {
+   "receipt": 259,
+   "field": "subtotal",
+   "row": "Sub Total 15000",
+   "labelled_as": [
+    "total.total_price"
+   ]
+  },
+  {
+   "receipt": 264,
+   "field": "cash",
+   "row": "1 PORK TENDER (L) 72,000",
+   "labelled_as": [
+    "menu.cnt",
+    "menu.nm",
+    "menu.price"
+   ]
+  },
+  {
+   "receipt": 290,
+   "field": "tax",
+   "row": "Pajak Resto 9,818",
+   "labelled_as": [
+    "sub_total.discount_price"
+   ]
+  },
+  {
+   "receipt": 398,
+   "field": "change",
+   "row": "CHANGE TO CHICKEN BOX 909",
+   "labelled_as": [
+    "menu.nm",
+    "menu.price"
+   ]
+  },
+  {
+   "receipt": 473,
+   "field": "cash",
+   "row": "TOTAL BAYAR. 31,900",
+   "labelled_as": [
+    "total.total_price"
+   ]
+  },
+  {
+   "receipt": 490,
+   "field": "total",
+   "row": "Total Rp. 250.000",
+   "labelled_as": [
+    "menu.price"
+   ]
+  },
+  {
+   "receipt": 490,
+   "field": "cash",
+   "row": "Tunai Rp. 250.000",
+   "labelled_as": [
+    "total.changeprice"
+   ]
+  },
+  {
+   "receipt": 500,
+   "field": "total",
+   "row": "TOTAL 63,636",
+   "labelled_as": [
+    "sub_total.subtotal_price"
+   ]
+  },
+  {
+   "receipt": 500,
+   "field": "total",
+   "row": "GRAND TOTAL 70,000",
+   "labelled_as": [
+    "total.total_etc"
+   ]
+  },
+  {
+   "receipt": 576,
+   "field": "cash",
+   "row": "T-CASH 23.000",
+   "labelled_as": [
+    "total.emoneyprice"
+   ]
+  },
+  {
+   "receipt": 583,
+   "field": "subtotal",
+   "row": "SUB-TOTAL 72,500.00",
+   "labelled_as": [
+    "total.total_price"
+   ]
+  },
+  {
+   "receipt": 670,
+   "field": "total",
+   "row": "Total Rp. 200.000",
+   "labelled_as": [
+    "menu.price"
+   ]
+  },
+  {
+   "receipt": 685,
+   "field": "cash",
+   "row": "T-CASH 29,500",
+   "labelled_as": [
+    "total.emoneyprice"
+   ]
+  },
+  {
+   "receipt": 694,
+   "field": "total",
+   "row": "Total Rp. 250.000",
+   "labelled_as": [
+    "menu.price"
+   ]
+  },
+  {
+   "receipt": 749,
+   "field": "subtotal",
+   "row": "Sub total 100,000",
+   "labelled_as": [
+    "total.total_price"
+   ]
+  },
+  {
+   "receipt": 758,
+   "field": "cash",
+   "row": "T-CASH DISC 4,500",
+   "labelled_as": [
+    "total.total_etc"
+   ]
+  },
+  {
+   "receipt": 758,
+   "field": "cash",
+   "row": "T-CASH 18,000",
+   "labelled_as": [
+    "total.emoneyprice"
+   ]
+  },
+  {
+   "receipt": 783,
+   "field": "total",
+   "row": "TOTAL 50.000",
+   "labelled_as": [
+    "total.creditcardprice"
+   ]
+  }
+ ],
+ "repeated": {
+  "subtotal": [
+   56,
+   150,
+   351,
+   478,
+   500,
+   603,
+   691,
+   692
+  ],
+  "total": [
+   135
+  ],
+  "tax": [
+   191,
+   297,
+   495,
+   744,
+   778
+  ],
+  "cash": [
+   197,
+   239,
+   392,
+   418,
+   586,
+   726
+  ],
+  "change": [
+   490
+  ]
+ },
+ "cut_endings": [
+  {
+   "receipt": 29,
+   "field": "subtotal",
+   "raw": "226,500.00",
+   "normalised": "226500"
+  },
+  {
+   "receipt": 29,
+   "field": "total",
+   "raw": "226,500.00",
+   "normalised": "226500"
+  },
+  {
+   "receipt": 29,
+   "field": "cash",
+   "raw": "250,000.00",
+   "normalised": "250000"
+  },
+  {
+   "receipt": 29,
+   "field": "change",
+   "raw": "23,500.00",
+   "normalised": "23500"
+  },
+  {
+   "receipt": 58,
+   "field": "total",
+   "raw": "35.000,00",
+   "normalised": "35000"
+  },
+  {
+   "receipt": 58,
+   "field": "cash",
+   "raw": "50.000,00",
+   "normalised": "50000"
+  },
+  {
+   "receipt": 58,
+   "field": "change",
+   "raw": "15.000,00",
+   "normalised": "15000"
+  },
+  {
+   "receipt": 68,
+   "field": "subtotal",
+   "raw": "113,000.00",
+   "normalised": "113000"
+  },
+  {
+   "receipt": 68,
+   "field": "total",
+   "raw": "113,000.00",
+   "normalised": "113000"
+  },
+  {
+   "receipt": 68,
+   "field": "change",
+   "raw": "0.00",
+   "normalised": "0"
+  },
+  {
+   "receipt": 73,
+   "field": "total",
+   "raw": "9.500,00",
+   "normalised": "9500"
+  },
+  {
+   "receipt": 73,
+   "field": "cash",
+   "raw": "10.000,00",
+   "normalised": "10000"
+  },
+  {
+   "receipt": 73,
+   "field": "change",
+   "raw": "500,00",
+   "normalised": "500"
+  },
+  {
+   "receipt": 109,
+   "field": "total",
+   "raw": "35.000,00",
+   "normalised": "35000"
+  },
+  {
+   "receipt": 109,
+   "field": "cash",
+   "raw": "50.000,00",
+   "normalised": "50000"
+  },
+  {
+   "receipt": 109,
+   "field": "change",
+   "raw": "15.000,00",
+   "normalised": "15000"
+  },
+  {
+   "receipt": 129,
+   "field": "subtotal",
+   "raw": "Rp 116000.00",
+   "normalised": "116000"
+  },
+  {
+   "receipt": 129,
+   "field": "total",
+   "raw": "Rp 116000.00",
+   "normalised": "116000"
+  },
+  {
+   "receipt": 129,
+   "field": "cash",
+   "raw": "Rp 116000.00",
+   "normalised": "116000"
+  },
+  {
+   "receipt": 129,
+   "field": "change",
+   "raw": "Rp 0.00",
+   "normalised": "0"
+  },
+  {
+   "receipt": 132,
+   "field": "subtotal",
+   "raw": "107,272.00",
+   "normalised": "107272"
+  },
+  {
+   "receipt": 132,
+   "field": "tax",
+   "raw": "10,727.00",
+   "normalised": "10727"
+  },
+  {
+   "receipt": 132,
+   "field": "total",
+   "raw": "117,999.00",
+   "normalised": "117999"
+  },
+  {
+   "receipt": 132,
+   "field": "change",
+   "raw": "0.00",
+   "normalised": "0"
+  },
+  {
+   "receipt": 137,
+   "field": "subtotal",
+   "raw": "80,000.00",
+   "normalised": "80000"
+  },
+  {
+   "receipt": 137,
+   "field": "tax",
+   "raw": "8,000.00",
+   "normalised": "8000"
+  },
+  {
+   "receipt": 137,
+   "field": "total",
+   "raw": "88,000.00",
+   "normalised": "88000"
+  },
+  {
+   "receipt": 137,
+   "field": "change",
+   "raw": "0.00",
+   "normalised": "0"
+  },
+  {
+   "receipt": 141,
+   "field": "total",
+   "raw": "130.000,00",
+   "normalised": "130000"
+  },
+  {
+   "receipt": 141,
+   "field": "cash",
+   "raw": "130.000,00",
+   "normalised": "130000"
+  },
+  {
+   "receipt": 141,
+   "field": "change",
+   "raw": "0,00",
+   "normalised": "0"
+  },
+  {
+   "receipt": 152,
+   "field": "total",
+   "raw": "975,000.00",
+   "normalised": "975000"
+  },
+  {
+   "receipt": 199,
+   "field": "subtotal",
+   "raw": "314100.00",
+   "normalised": "314100"
+  },
+  {
+   "receipt": 199,
+   "field": "total",
+   "raw": "314100.00",
+   "normalised": "314100"
+  },
+  {
+   "receipt": 212,
+   "field": "total",
+   "raw": "9.500,00",
+   "normalised": "9500"
+  },
+  {
+   "receipt": 212,
+   "field": "cash",
+   "raw": "20.000,00",
+   "normalised": "20000"
+  },
+  {
+   "receipt": 212,
+   "field": "change",
+   "raw": "10.500,00",
+   "normalised": "10500"
+  },
+  {
+   "receipt": 227,
+   "field": "total",
+   "raw": "9.500,00",
+   "normalised": "9500"
+  },
+  {
+   "receipt": 227,
+   "field": "cash",
+   "raw": "20.000,00",
+   "normalised": "20000"
+  },
+  {
+   "receipt": 256,
+   "field": "subtotal",
+   "raw": "226,500.00",
+   "normalised": "226500"
+  },
+  {
+   "receipt": 256,
+   "field": "total",
+   "raw": "226,500.00",
+   "normalised": "226500"
+  },
+  {
+   "receipt": 256,
+   "field": "cash",
+   "raw": "250,000.00",
+   "normalised": "250000"
+  },
+  {
+   "receipt": 256,
+   "field": "change",
+   "raw": "23,500.00",
+   "normalised": "23500"
+  },
+  {
+   "receipt": 257,
+   "field": "subtotal",
+   "raw": "Rp 165000.00",
+   "normalised": "165000"
+  },
+  {
+   "receipt": 257,
+   "field": "tax",
+   "raw": "Rp 15000.00",
+   "normalised": "15000"
+  },
+  {
+   "receipt": 257,
+   "field": "total",
+   "raw": "Rp 165000.00",
+   "normalised": "165000"
+  },
+  {
+   "receipt": 257,
+   "field": "change",
+   "raw": "Rp 0.00",
+   "normalised": "0"
+  },
+  {
+   "receipt": 301,
+   "field": "total",
+   "raw": "16.000,00",
+   "normalised": "16000"
+  },
+  {
+   "receipt": 301,
+   "field": "cash",
+   "raw": "50.000,00",
+   "normalised": "50000"
+  },
+  {
+   "receipt": 301,
+   "field": "change",
+   "raw": "34.000,00",
+   "normalised": "34000"
+  },
+  {
+   "receipt": 309,
+   "field": "total",
+   "raw": "9.500,00",
+   "normalised": "9500"
+  },
+  {
+   "receipt": 309,
+   "field": "cash",
+   "raw": "10.000,00",
+   "normalised": "10000"
+  },
+  {
+   "receipt": 309,
+   "field": "change",
+   "raw": "500,00",
+   "normalised": "500"
+  },
+  {
+   "receipt": 322,
+   "field": "total",
+   "raw": "38.500,00",
+   "normalised": "38500"
+  },
+  {
+   "receipt": 322,
+   "field": "cash",
+   "raw": "40.500,00",
+   "normalised": "40500"
+  },
+  {
+   "receipt": 322,
+   "field": "change",
+   "raw": "2.000,00",
+   "normalised": "2000"
+  },
+  {
+   "receipt": 324,
+   "field": "subtotal",
+   "raw": "Rp 35,636.36",
+   "normalised": "35636"
+  },
+  {
+   "receipt": 324,
+   "field": "tax",
+   "raw": "Rp 3,563.64",
+   "normalised": "3563"
+  },
+  {
+   "receipt": 324,
+   "field": "total",
+   "raw": "39,200,00",
+   "normalised": "39200"
+  },
+  {
+   "receipt": 324,
+   "field": "cash",
+   "raw": "Rp 39,200.00",
+   "normalised": "39200"
+  },
+  {
+   "receipt": 344,
+   "field": "subtotal",
+   "raw": "121,000.00",
+   "normalised": "121000"
+  },
+  {
+   "receipt": 344,
+   "field": "tax",
+   "raw": "11,000.00",
+   "normalised": "11000"
+  },
+  {
+   "receipt": 344,
+   "field": "total",
+   "raw": "121,000.00",
+   "normalised": "121000"
+  },
+  {
+   "receipt": 344,
+   "field": "change",
+   "raw": "0.00",
+   "normalised": "0"
+  },
+  {
+   "receipt": 396,
+   "field": "subtotal",
+   "raw": "Rp 58000.00",
+   "normalised": "58000"
+  },
+  {
+   "receipt": 396,
+   "field": "total",
+   "raw": "Rp 58000.00",
+   "normalised": "58000"
+  },
+  {
+   "receipt": 396,
+   "field": "change",
+   "raw": "Rp 0.00",
+   "normalised": "0"
+  },
+  {
+   "receipt": 405,
+   "field": "total",
+   "raw": "130.000,00",
+   "normalised": "130000"
+  },
+  {
+   "receipt": 405,
+   "field": "cash",
+   "raw": "130.000,00",
+   "normalised": "130000"
+  },
+  {
+   "receipt": 405,
+   "field": "change",
+   "raw": "0,00",
+   "normalised": "0"
+  },
+  {
+   "receipt": 447,
+   "field": "subtotal",
+   "raw": "Rp 29000.00",
+   "normalised": "29000"
+  },
+  {
+   "receipt": 447,
+   "field": "total",
+   "raw": "Rp 29000.00",
+   "normalised": "29000"
+  },
+  {
+   "receipt": 447,
+   "field": "cash",
+   "raw": "Rp 50000.00",
+   "normalised": "50000"
+  },
+  {
+   "receipt": 447,
+   "field": "change",
+   "raw": "Rp 21000.00",
+   "normalised": "21000"
+  },
+  {
+   "receipt": 448,
+   "field": "subtotal",
+   "raw": "113,000.00",
+   "normalised": "113000"
+  },
+  {
+   "receipt": 448,
+   "field": "total",
+   "raw": "113,000.00",
+   "normalised": "113000"
+  },
+  {
+   "receipt": 448,
+   "field": "change",
+   "raw": "0.00",
+   "normalised": "0"
+  },
+  {
+   "receipt": 476,
+   "field": "subtotal",
+   "raw": "75,500.00",
+   "normalised": "75500"
+  },
+  {
+   "receipt": 476,
+   "field": "total",
+   "raw": "75,500.00",
+   "normalised": "75500"
+  },
+  {
+   "receipt": 476,
+   "field": "change",
+   "raw": "0.00",
+   "normalised": "0"
+  },
+  {
+   "receipt": 480,
+   "field": "subtotal",
+   "raw": "29000.00",
+   "normalised": "29000"
+  },
+  {
+   "receipt": 480,
+   "field": "total",
+   "raw": "Rp 29000.00",
+   "normalised": "29000"
+  },
+  {
+   "receipt": 480,
+   "field": "cash",
+   "raw": "Rp 100000.00",
+   "normalised": "100000"
+  },
+  {
+   "receipt": 480,
+   "field": "change",
+   "raw": "Rp 71000.00",
+   "normalised": "71000"
+  },
+  {
+   "receipt": 481,
+   "field": "total",
+   "raw": "62.000,00",
+   "normalised": "62000"
+  },
+  {
+   "receipt": 481,
+   "field": "cash",
+   "raw": "100.000,00",
+   "normalised": "100000"
+  },
+  {
+   "receipt": 481,
+   "field": "change",
+   "raw": "38.000,00",
+   "normalised": "38000"
+  },
+  {
+   "receipt": 508,
+   "field": "total",
+   "raw": "21.000,00",
+   "normalised": "21000"
+  },
+  {
+   "receipt": 508,
+   "field": "cash",
+   "raw": "50.000,00",
+   "normalised": "50000"
+  },
+  {
+   "receipt": 508,
+   "field": "change",
+   "raw": "29.000,00",
+   "normalised": "29000"
+  },
+  {
+   "receipt": 530,
+   "field": "subtotal",
+   "raw": "Rp 58000.00",
+   "normalised": "58000"
+  },
+  {
+   "receipt": 530,
+   "field": "total",
+   "raw": "Rp 58000.00",
+   "normalised": "58000"
+  },
+  {
+   "receipt": 530,
+   "field": "cash",
+   "raw": "100000.00",
+   "normalised": "100000"
+  },
+  {
+   "receipt": 530,
+   "field": "change",
+   "raw": "Rp 42000.00",
+   "normalised": "42000"
+  },
+  {
+   "receipt": 534,
+   "field": "total",
+   "raw": "36.500,00",
+   "normalised": "36500"
+  },
+  {
+   "receipt": 534,
+   "field": "cash",
+   "raw": "40.000.00",
+   "normalised": "40000"
+  },
+  {
+   "receipt": 534,
+   "field": "change",
+   "raw": "3.500.00",
+   "normalised": "3500"
+  },
+  {
+   "receipt": 544,
+   "field": "subtotal",
+   "raw": "178,500.00",
+   "normalised": "178500"
+  },
+  {
+   "receipt": 544,
+   "field": "tax",
+   "raw": "17,850.00",
+   "normalised": "17850"
+  },
+  {
+   "receipt": 544,
+   "field": "total",
+   "raw": "196,350.00",
+   "normalised": "196350"
+  },
+  {
+   "receipt": 544,
+   "field": "change",
+   "raw": "0.00",
+   "normalised": "0"
+  },
+  {
+   "receipt": 566,
+   "field": "total",
+   "raw": "9.500,00",
+   "normalised": "9500"
+  },
+  {
+   "receipt": 566,
+   "field": "cash",
+   "raw": "10.000,00",
+   "normalised": "10000"
+  },
+  {
+   "receipt": 566,
+   "field": "change",
+   "raw": "500.00",
+   "normalised": "500"
+  },
+  {
+   "receipt": 583,
+   "field": "total",
+   "raw": "72,500.00",
+   "normalised": "72500"
+  },
+  {
+   "receipt": 584,
+   "field": "subtotal",
+   "raw": "72,500.00",
+   "normalised": "72500"
+  },
+  {
+   "receipt": 584,
+   "field": "tax",
+   "raw": "7,250.00",
+   "normalised": "7250"
+  },
+  {
+   "receipt": 584,
+   "field": "total",
+   "raw": "79,750.00",
+   "normalised": "79750"
+  },
+  {
+   "receipt": 584,
+   "field": "change",
+   "raw": "20,500.00",
+   "normalised": "20500"
+  },
+  {
+   "receipt": 587,
+   "field": "total",
+   "raw": "20.000,00",
+   "normalised": "20000"
+  },
+  {
+   "receipt": 587,
+   "field": "cash",
+   "raw": "20.000,00",
+   "normalised": "20000"
+  },
+  {
+   "receipt": 640,
+   "field": "subtotal",
+   "raw": "45,545.45",
+   "normalised": "45545"
+  },
+  {
+   "receipt": 640,
+   "field": "tax",
+   "raw": "4,454.55",
+   "normalised": "4454"
+  },
+  {
+   "receipt": 640,
+   "field": "total",
+   "raw": "49,000.00",
+   "normalised": "49000"
+  },
+  {
+   "receipt": 640,
+   "field": "cash",
+   "raw": "50,000.00",
+   "normalised": "50000"
+  },
+  {
+   "receipt": 640,
+   "field": "change",
+   "raw": "1,000.00",
+   "normalised": "1000"
+  },
+  {
+   "receipt": 647,
+   "field": "total",
+   "raw": "118.000,00",
+   "normalised": "118000"
+  },
+  {
+   "receipt": 648,
+   "field": "total",
+   "raw": "Rp 9.500,00",
+   "normalised": "9500"
+  },
+  {
+   "receipt": 648,
+   "field": "cash",
+   "raw": "Rp 9.500,00",
+   "normalised": "9500"
+  },
+  {
+   "receipt": 687,
+   "field": "subtotal",
+   "raw": "154,000,00",
+   "normalised": "154000"
+  },
+  {
+   "receipt": 687,
+   "field": "tax",
+   "raw": "14,000.00",
+   "normalised": "14000"
+  },
+  {
+   "receipt": 687,
+   "field": "total",
+   "raw": "154,000.00",
+   "normalised": "154000"
+  },
+  {
+   "receipt": 687,
+   "field": "change",
+   "raw": "0.00",
+   "normalised": "0"
+  },
+  {
+   "receipt": 716,
+   "field": "subtotal",
+   "raw": "100,000.00",
+   "normalised": "100000"
+  },
+  {
+   "receipt": 716,
+   "field": "total",
+   "raw": "100,000.00",
+   "normalised": "100000"
+  },
+  {
+   "receipt": 716,
+   "field": "change",
+   "raw": "0.00",
+   "normalised": "0"
+  },
+  {
+   "receipt": 719,
+   "field": "subtotal",
+   "raw": "Rp 45.545.45",
+   "normalised": "45545"
+  },
+  {
+   "receipt": 719,
+   "field": "tax",
+   "raw": "Rp 4,454.55",
+   "normalised": "4454"
+  },
+  {
+   "receipt": 719,
+   "field": "total",
+   "raw": "Rp 49,000.00",
+   "normalised": "49000"
+  },
+  {
+   "receipt": 719,
+   "field": "cash",
+   "raw": "Rp 50,000.00",
+   "normalised": "50000"
+  },
+  {
+   "receipt": 719,
+   "field": "change",
+   "raw": "Rp 1,000.00",
+   "normalised": "1000"
+  },
+  {
+   "receipt": 763,
+   "field": "subtotal",
+   "raw": "399000.00",
+   "normalised": "399000"
+  },
+  {
+   "receipt": 763,
+   "field": "total",
+   "raw": "399000.00",
+   "normalised": "399000"
+  },
+  {
+   "receipt": 771,
+   "field": "subtotal",
+   "raw": "Rp 29000.00",
+   "normalised": "29000"
+  },
+  {
+   "receipt": 771,
+   "field": "total",
+   "raw": "Rp 29000.00",
+   "normalised": "29000"
+  },
+  {
+   "receipt": 771,
+   "field": "cash",
+   "raw": "Rp 29000.00",
+   "normalised": "29000"
+  },
+  {
+   "receipt": 771,
+   "field": "change",
+   "raw": "Rp 0.00",
+   "normalised": "0"
+  }
+ ],
+ "times_printed": {
+  "subtotal": {
+   "1": 224,
+   "2": 137,
+   "3": 85,
+   "4": 68,
+   "5": 16
+  },
+  "tax": {
+   "1": 338,
+   "2": 9,
+   "5": 3,
+   "0": 2
+  },
+  "total": {
+   "1": 295,
+   "2": 259,
+   "3": 118,
+   "4": 91,
+   "5": 16
+  },
+  "cash": {
+   "1": 365,
+   "3": 33,
+   "5": 7,
+   "4": 36,
+   "2": 76
+  },
+  "change": {
+   "1": 456,
+   "4": 4,
+   "2": 32,
+   "5": 1,
+   "3": 7
+  }
+ },
+ "pairs": [
+  {
+   "a": 95,
+   "b": 97,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 58,
+   "b": 109,
+   "bits": 0,
+   "same_labels": false
+  },
+  {
+   "a": 102,
+   "b": 110,
+   "bits": 28,
+   "same_labels": true
+  },
+  {
+   "a": 34,
+   "b": 148,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 80,
+   "b": 164,
+   "bits": 0,
+   "same_labels": false
+  },
+  {
+   "a": 115,
+   "b": 207,
+   "bits": 0,
+   "same_labels": false
+  },
+  {
+   "a": 197,
+   "b": 215,
+   "bits": 0,
+   "same_labels": false
+  },
+  {
+   "a": 212,
+   "b": 227,
+   "bits": 0,
+   "same_labels": false
+  },
+  {
+   "a": 29,
+   "b": 256,
+   "bits": 2,
+   "same_labels": true
+  },
+  {
+   "a": 43,
+   "b": 263,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 265,
+   "b": 285,
+   "bits": 0,
+   "same_labels": false
+  },
+  {
+   "a": 73,
+   "b": 309,
+   "bits": 27,
+   "same_labels": true
+  },
+  {
+   "a": 36,
+   "b": 349,
+   "bits": 31,
+   "same_labels": true
+  },
+  {
+   "a": 209,
+   "b": 360,
+   "bits": 1,
+   "same_labels": true
+  },
+  {
+   "a": 204,
+   "b": 391,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 141,
+   "b": 405,
+   "bits": 1,
+   "same_labels": true
+  },
+  {
+   "a": 68,
+   "b": 448,
+   "bits": 28,
+   "same_labels": true
+  },
+  {
+   "a": 127,
+   "b": 463,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 255,
+   "b": 466,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 238,
+   "b": 470,
+   "bits": 1,
+   "same_labels": false
+  },
+  {
+   "a": 225,
+   "b": 485,
+   "bits": 27,
+   "same_labels": true
+  },
+  {
+   "a": 281,
+   "b": 504,
+   "bits": 0,
+   "same_labels": false
+  },
+  {
+   "a": 47,
+   "b": 506,
+   "bits": 28,
+   "same_labels": true
+  },
+  {
+   "a": 485,
+   "b": 525,
+   "bits": 0,
+   "same_labels": false
+  },
+  {
+   "a": 208,
+   "b": 533,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 379,
+   "b": 552,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 73,
+   "b": 566,
+   "bits": 1,
+   "same_labels": false
+  },
+  {
+   "a": 120,
+   "b": 578,
+   "bits": 1,
+   "same_labels": true
+  },
+  {
+   "a": 159,
+   "b": 593,
+   "bits": 1,
+   "same_labels": false
+  },
+  {
+   "a": 412,
+   "b": 594,
+   "bits": 27,
+   "same_labels": true
+  },
+  {
+   "a": 131,
+   "b": 597,
+   "bits": 26,
+   "same_labels": true
+  },
+  {
+   "a": 102,
+   "b": 615,
+   "bits": 27,
+   "same_labels": true
+  },
+  {
+   "a": 110,
+   "b": 615,
+   "bits": 1,
+   "same_labels": true
+  },
+  {
+   "a": 294,
+   "b": 617,
+   "bits": 21,
+   "same_labels": true
+  },
+  {
+   "a": 145,
+   "b": 625,
+   "bits": 10,
+   "same_labels": false
+  },
+  {
+   "a": 60,
+   "b": 626,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 168,
+   "b": 627,
+   "bits": 26,
+   "same_labels": true
+  },
+  {
+   "a": 7,
+   "b": 636,
+   "bits": 17,
+   "same_labels": true
+  },
+  {
+   "a": 562,
+   "b": 636,
+   "bits": 0,
+   "same_labels": false
+  },
+  {
+   "a": 195,
+   "b": 641,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 335,
+   "b": 646,
+   "bits": 3,
+   "same_labels": true
+  },
+  {
+   "a": 477,
+   "b": 650,
+   "bits": 0,
+   "same_labels": false
+  },
+  {
+   "a": 78,
+   "b": 654,
+   "bits": 0,
+   "same_labels": false
+  },
+  {
+   "a": 546,
+   "b": 658,
+   "bits": 1,
+   "same_labels": true
+  },
+  {
+   "a": 55,
+   "b": 663,
+   "bits": 2,
+   "same_labels": false
+  },
+  {
+   "a": 80,
+   "b": 663,
+   "bits": 10,
+   "same_labels": false
+  },
+  {
+   "a": 164,
+   "b": 663,
+   "bits": 10,
+   "same_labels": true
+  },
+  {
+   "a": 310,
+   "b": 665,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 639,
+   "b": 673,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 18,
+   "b": 679,
+   "bits": 3,
+   "same_labels": true
+  },
+  {
+   "a": 295,
+   "b": 684,
+   "bits": 1,
+   "same_labels": true
+  },
+  {
+   "a": 66,
+   "b": 691,
+   "bits": 0,
+   "same_labels": false
+  },
+  {
+   "a": 628,
+   "b": 698,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 531,
+   "b": 703,
+   "bits": 0,
+   "same_labels": false
+  },
+  {
+   "a": 438,
+   "b": 704,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 124,
+   "b": 711,
+   "bits": 6,
+   "same_labels": false
+  },
+  {
+   "a": 90,
+   "b": 723,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 418,
+   "b": 726,
+   "bits": 1,
+   "same_labels": true
+  },
+  {
+   "a": 276,
+   "b": 732,
+   "bits": 0,
+   "same_labels": false
+  },
+  {
+   "a": 22,
+   "b": 746,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 474,
+   "b": 753,
+   "bits": 1,
+   "same_labels": false
+  },
+  {
+   "a": 390,
+   "b": 755,
+   "bits": 14,
+   "same_labels": true
+  },
+  {
+   "a": 118,
+   "b": 760,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 595,
+   "b": 764,
+   "bits": 2,
+   "same_labels": false
+  },
+  {
+   "a": 581,
+   "b": 772,
+   "bits": 18,
+   "same_labels": true
+  },
+  {
+   "a": 677,
+   "b": 773,
+   "bits": 0,
+   "same_labels": false
+  },
+  {
+   "a": 724,
+   "b": 789,
+   "bits": 24,
+   "same_labels": true
+  },
+  {
+   "a": 537,
+   "b": 792,
+   "bits": 0,
+   "same_labels": true
+  },
+  {
+   "a": 380,
+   "b": 798,
+   "bits": 0,
+   "same_labels": false
+  }
+ ],
+ "largest_group": 4,
+ "parts": {
+  "R": {
+   "n": 200,
+   "missing": {
+    "subtotal": 35.5,
+    "tax": 60.5,
+    "total": 3.0,
+    "cash": 34.5,
+    "change": 36.5
+   }
+  },
+  "C1": {
+   "n": 300,
+   "missing": {
+    "subtotal": 32.333333333333336,
+    "tax": 53.333333333333336,
+    "total": 2.3333333333333335,
+    "cash": 34.0,
+    "change": 37.0
+   }
+  },
+  "C2": {
+   "n": 300,
+   "missing": {
+    "subtotal": 34.0,
+    "tax": 55.666666666666664,
+    "total": 2.6666666666666665,
+    "cash": 37.333333333333336,
+    "change": 38.666666666666664
+   }
+  }
+ },
+ "formats": {
+  "subtotal": [
+   [
+    "99,999",
+    262
+   ],
+   [
+    "999,999",
+    103
+   ],
+   [
+    "99.999",
+    79
+   ],
+   [
+    "999.999",
+    19
+   ],
+   [
+    "9,999",
+    11
+   ],
+   [
+    "9,999,999",
+    10
+   ],
+   [
+    "999,999.99",
+    8
+   ],
+   [
+    "99999",
+    6
+   ],
+   [
+    "Rp 99.999",
+    6
+   ],
+   [
+    "9.999",
+    4
+   ],
+   [
+    "99,999.99",
+    4
+   ],
+   [
+    "Rp 99999.99",
+    4
+   ],
+   [
+    "999999",
+    2
+   ],
+   [
+    "Rp 999999.99",
+    2
+   ],
+   [
+    "999999.99",
+    2
+   ],
+   [
+    "Rp 9.999",
+    1
+   ],
+   [
+    "Rp 99,999.99",
+    1
+   ],
+   [
+    "Rp. 999.999",
+    1
+   ],
+   [
+    "99999.99",
+    1
+   ],
+   [
+    "9999.999",
+    1
+   ]
+  ],
+  "tax": [
+   [
+    "9,999",
+    156
+   ],
+   [
+    "99,999",
+    98
+   ],
+   [
+    "9.999",
+    32
+   ],
+   [
+    "99.999",
+    15
+   ],
+   [
+    "999,999",
+    10
+   ],
+   [
+    "9",
+    9
+   ],
+   [
+    "999",
+    8
+   ],
+   [
+    "Rp 9.999",
+    5
+   ],
+   [
+    "99,999.99",
+    4
+   ],
+   [
+    "9,999.99",
+    3
+   ],
+   [
+    "-",
+    3
+   ],
+   [
+    "9999",
+    2
+   ],
+   [
+    "Rp 9,999.99",
+    2
+   ],
+   [
+    "Rp 99999.99",
+    1
+   ],
+   [
+    "99% 9,999",
+    1
+   ],
+   [
+    "Pb9 99% 9,999",
+    1
+   ],
+   [
+    "999999",
+    1
+   ],
+   [
+    "Rp. 99.999",
+    1
+   ],
+   [
+    "Rp 9999",
+    1
+   ],
+   [
+    "( 9,999)",
+    1
+   ]
+  ],
+  "total": [
+   [
+    "99,999",
+    366
+   ],
+   [
+    "99.999",
+    155
+   ],
+   [
+    "999,999",
+    130
+   ],
+   [
+    "999.999",
+    27
+   ],
+   [
+    "9,999,999",
+    15
+   ],
+   [
+    "9,999",
+    10
+   ],
+   [
+    "999,999.99",
+    10
+   ],
+   [
+    "99999",
+    9
+   ],
+   [
+    "99.999,99",
+    8
+   ],
+   [
+    "Rp 99.999",
+    6
+   ],
+   [
+    "9.999,99",
+    5
+   ],
+   [
+    "99,999.99",
+    5
+   ],
+   [
+    "Rp 99999.99",
+    5
+   ],
+   [
+    "9.999",
+    4
+   ],
+   [
+    "999.999,99",
+    3
+   ],
+   [
+    "9.999.999",
+    2
+   ],
+   [
+    "Rp 999999.99",
+    2
+   ],
+   [
+    "999999.99",
+    2
+   ],
+   [
+    "Rp. 99.999",
+    2
+   ],
+   [
+    "Rp 99,999",
+    1
+   ]
+  ],
+  "cash": [
+   [
+    "99,999",
+    200
+   ],
+   [
+    "99.999",
+    103
+   ],
+   [
+    "999,999",
+    100
+   ],
+   [
+    "999.999",
+    40
+   ],
+   [
+    "99999",
+    12
+   ],
+   [
+    "99.999,99",
+    11
+   ],
+   [
+    "999999",
+    5
+   ],
+   [
+    "9,999",
+    5
+   ],
+   [
+    "[99,999]",
+    4
+   ],
+   [
+    "Rp. 999.999",
+    4
+   ],
+   [
+    "Rp 99.999",
+    3
+   ],
+   [
+    "999.999,99",
+    3
+   ],
+   [
+    "Rp. 99,999",
+    3
+   ],
+   [
+    "[999,999]",
+    3
+   ],
+   [
+    "999,999.99",
+    2
+   ],
+   [
+    "Rp 999999.99",
+    2
+   ],
+   [
+    "Rp 99,999.99",
+    2
+   ],
+   [
+    "Rp 99999.99",
+    2
+   ],
+   [
+    "Rp 999.999",
+    1
+   ],
+   [
+    "Rp 9.999",
+    1
+   ]
+  ],
+  "change": [
+   [
+    "99,999",
+    155
+   ],
+   [
+    "9",
+    117
+   ],
+   [
+    "99.999",
+    69
+   ],
+   [
+    "9,999",
+    67
+   ],
+   [
+    "9.999",
+    25
+   ],
+   [
+    "999",
+    9
+   ],
+   [
+    "9.99",
+    9
+   ],
+   [
+    "99.999,99",
+    6
+   ],
+   [
+    "-99,999",
+    4
+   ],
+   [
+    "99999",
+    4
+   ],
+   [
+    "Rp 9.99",
+    4
+   ],
+   [
+    "Rp 99.999",
+    3
+   ],
+   [
+    "99,999.99",
+    3
+   ],
+   [
+    "Rp 99999.99",
+    3
+   ],
+   [
+    "999,99",
+    2
+   ],
+   [
+    "9,99",
+    2
+   ],
+   [
+    "Rp. 99.999",
+    2
+   ],
+   [
+    "Rp. 9999",
+    2
+   ],
+   [
+    "Rp 99,999",
+    1
+   ],
+   [
+    ":9",
+    1
+   ]
+  ]
+ },
+ "line_names": {
+  "sub_total.subtotal_price": [
+   [
+    "SUBTOTAL",
+    51
+   ],
+   [
+    "SUB TOTAL",
+    29
+   ],
+   [
+    "SUBTOTAL:",
+    11
+   ],
+   [
+    "TOTAL",
+    10
+   ],
+   [
+    "ITEMS:",
+    4
+   ],
+   [
+    "SUBTTL",
+    3
+   ],
+   [
+    "SUB-TOTAL",
+    3
+   ],
+   [
+    "ITEM: SUBTOTAL",
+    2
+   ],
+   [
+    "NET SALES",
+    2
+   ],
+   [
+    "HARGA JUAL",
+    2
+   ],
+   [
+    "DASAR PENGENAAN PAJAK",
+    2
+   ],
+   [
+    "SUB. TOTAL",
+    2
+   ],
+   [
+    "ITEMS :4",
+    1
+   ],
+   [
+    "QTY: SUBTOTAL",
+    1
+   ],
+   [
+    "TOTAL ITEM",
+    1
+   ]
+  ],
+  "sub_total.tax_price": [
+   [
+    "TAX",
+    32
+   ],
+   [
+    "PB1",
+    11
+   ],
+   [
+    "P.REST",
+    5
+   ],
+   [
+    "PB1:",
+    5
+   ],
+   [
+    "PB",
+    4
+   ],
+   [
+    "RESTAURANT TAX",
+    3
+   ],
+   [
+    "VAT",
+    2
+   ],
+   [
+    "PPN=",
+    2
+   ],
+   [
+    "PAJAK",
+    2
+   ],
+   [
+    "F.REST",
+    1
+   ],
+   [
+    "SUBTOTAL",
+    1
+   ],
+   [
+    "PAIRK 10%",
+    1
+   ],
+   [
+    "TAX TOTAL",
+    1
+   ],
+   [
+    "PB1-TAX TAX",
+    1
+   ],
+   [
+    "PAJAK SERVI SUBTOTAL REST CHARGE",
+    1
+   ]
+  ],
+  "total.total_price": [
+   [
+    "TOTAL",
+    108
+   ],
+   [
+    "GRAND TOTAL",
+    25
+   ],
+   [
+    "TOTAL.",
+    14
+   ],
+   [
+    "TOTAL:",
+    12
+   ],
+   [
+    "TL",
+    5
+   ],
+   [
+    "DU",
+    3
+   ],
+   [
+    "SUB TOTAL",
+    3
+   ],
+   [
+    "***TOTAL",
+    2
+   ],
+   [
+    "GRANDTOTAL",
+    2
+   ],
+   [
+    "GRAND",
+    2
+   ],
+   [
+    "DINE IN TOTAL",
+    2
+   ],
+   [
+    "ROUNDING",
+    1
+   ],
+   [
+    "PCS DUE",
+    1
+   ],
+   [
+    "AMOUNT DUE",
+    1
+   ],
+   [
+    "TOTAL RUPIAH",
+    1
+   ]
+  ],
+  "total.cashprice": [
+   [
+    "CASH",
+    89
+   ],
+   [
+    "TUNAI",
+    19
+   ],
+   [
+    "TENDERED:",
+    7
+   ],
+   [
+    "CASHIDR",
+    5
+   ],
+   [
+    "CASH IDR",
+    4
+   ],
+   [
+    "BAYAR",
+    3
+   ],
+   [
+    "TENDERED",
+    2
+   ],
+   [
+    "PAY CASH CHANGE :",
+    2
+   ],
+   [
+    "CASH:",
+    1
+   ],
+   [
+    "~CASH",
+    1
+   ],
+   [
+    "BALANCE",
+    1
+   ],
+   [
+    "BFWD",
+    1
+   ],
+   [
+    "USTOMER PAID CASH:",
+    1
+   ],
+   [
+    "~ CASH",
+    1
+   ],
+   [
+    "PAY CASH CHANGE:",
+    1
+   ]
+  ],
+  "total.changeprice": [
+   [
+    "CHANGE",
+    51
+   ],
+   [
+    "KEMBALI",
+    23
+   ],
+   [
+    "CHANGE DUE",
+    12
+   ],
+   [
+    "CHANGE:",
+    11
+   ],
+   [
+    "CHANGED",
+    10
+   ],
+   [
+    "KEMBALIAN",
+    9
+   ],
+   [
+    "CHANGEDUE",
+    2
+   ],
+   [
+    "CG",
+    2
+   ],
+   [
+    "PAY CASH CHANGE :",
+    2
+   ],
+   [
+    "DUE",
+    1
+   ],
+   [
+    "USTOMER CHANGE:",
+    1
+   ],
+   [
+    "<EMBALI",
+    1
+   ],
+   [
+    "PAY CASH CHANGE:",
+    1
+   ],
+   [
+    "CASH CHANGE",
+    1
+   ]
+  ],
+  "sub_total.service_price": [
+   [
+    "SERVICE CHARGE",
+    8
+   ],
+   [
+    "SERVICE",
+    5
+   ],
+   [
+    "SERVICES",
+    2
+   ],
+   [
+    "SC",
+    2
+   ],
+   [
+    "SERV. CHARGE",
+    1
+   ],
+   [
+    "SVC CHG",
+    1
+   ],
+   [
+    "PAJAK SERVI SUBTOTAL REST CHARGE",
+    1
+   ],
+   [
+    "SERVICE CH",
+    1
+   ]
+  ],
+  "sub_total.othersvc_price": [],
+  "sub_total.discount_price": [
+   [
+    "DISCOUNT",
+    7
+   ],
+   [
+    "SPECIAL DISC",
+    1
+   ],
+   [
+    "DISCOUNT TOTAL",
+    1
+   ],
+   [
+    "DISCOUNT (0%)",
+    1
+   ],
+   [
+    "PB",
+    1
+   ],
+   [
+    "DISC",
+    1
+   ],
+   [
+    "DISC.",
+    1
+   ],
+   [
+    "DISC MANDIRI",
+    1
+   ]
+  ],
+  "total.creditcardprice": [
+   [
+    "DEBET CARD",
+    3
+   ],
+   [
+    "DEBIT CARD:",
+    3
+   ],
+   [
+    "DEBIT BCA:",
+    2
+   ],
+   [
+    "TOTAL BAYAR",
+    2
+   ],
+   [
+    "CARD",
+    2
+   ],
+   [
+    "TOTAL.",
+    1
+   ],
+   [
+    "MEGA OFFLINE EFT:",
+    1
+   ],
+   [
+    "MFGA OFFLINE EFT:",
+    1
+   ],
+   [
+    "BCA CARD",
+    1
+   ],
+   [
+    "KARTU",
+    1
+   ],
+   [
+    "DEBITBCA2704",
+    1
+   ],
+   [
+    "BCA CARD.",
+    1
+   ],
+   [
+    "VISA (M)",
+    1
+   ],
+   [
+    "VISA BCA:",
+    1
+   ],
+   [
+    "VISA",
+    1
+   ]
+  ],
+  "total.emoneyprice": [
+   [
+    "GOPAY",
+    4
+   ],
+   [
+    "GO-PAY STATIC QR",
+    3
+   ],
+   [
+    "FLAZZ",
+    2
+   ],
+   [
+    "OTHER",
+    2
+   ],
+   [
+    "E-MONEY",
+    2
+   ],
+   [
+    "FLASH BCA:",
+    1
+   ],
+   [
+    "OVO",
+    1
+   ],
+   [
+    "GORESTO",
+    1
+   ],
+   [
+    "LAZZ 7641",
+    1
+   ]
+  ]
+ }
+}

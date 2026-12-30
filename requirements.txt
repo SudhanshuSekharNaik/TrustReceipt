@@ -1,0 +1,17 @@
+# Tested on Python 3.13
+torch==2.12.1
+torchvision==0.27.1
+transformers==5.27.1
+accelerate==1.16.0
+numpy==2.6.0
+pillow==13.0.0
+PyYAML==6.0.5
+matplotlib==3.11.2
+datasets==5.2.0
+huggingface_hub==2.8.0
+pytest==9.2.0
+rapidocr==3.10.1
+onnxruntime==1.26.0
+opencv-python-headless==5.1.0.95
+scikit-learn==1.8.0
+RapidFuzz==4.0.1

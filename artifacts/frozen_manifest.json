@@ -1,0 +1,46 @@
+{
+ "mark": "7939ed8bbca6",
+ "frozen": {
+  "code": {
+   "config.py": "49aa3451a299a415e795ebca9af79d17046021954222c5971f38fc23baeb9937",
+   "official.py": "0f590ffd85ea5fb7797ef8c0028ca502293d9265a1748088b55b3a99430d8c19",
+   "data.py": "ef6e9626beb9193260c251fd5350b9be8c1889699d602a24974fbdcc94ba58e5",
+   "decoder.py": "d27c3b0d5aa42a9090dbabc3c364623a080530ca56c0ed1a23ae5f90b167cae7",
+   "readings.py": "493e6400b8d64980152431fce30a1dc73e267c18a0f8be1282a77306c651b42e",
+   "pipeline.py": "91a6dcd76643ac45a49546c4e5411dd54d1465c1097d3f55f57a3aef38ed574e",
+   "audit.py": "4e35e42beab422fba478e902924ae90500f983466021cd9efaeb5ef0972529bf",
+   "ocr.py": "e55e9225ed54fb4c5b9328aad179f12a2c1366b59c9da37586fe84e70aeb90f2",
+   "signals.py": "8a9b87acec629c976faf27d4291650caacd0b9c119f44db1183e3c9017beed26",
+   "baseline.py": "00de3a5ae317bdb8d5ccf003a9695397bf43c3e783d8aecbd72463baba0ede0f",
+   "confidence.py": "428e9be38a9f3e63530064efd936b7cd3ca95048bec2f3c4250833f8336716f9",
+   "decide.py": "c767a4a7c75dac24414f2cae52e534416147edc4583ff11b9d22977cf6b13564",
+   "bootstrap.py": "b26e1b0e82daf60014e650a87e1a977ccbbf04005c5ea22fcce44c48d2b7f383",
+   "metrics.py": "24524f374607557ff2e6bb0ac21489db8f50432815c38c196f157cfa8c0d3608",
+   "final.py": "9a4314ac170fd911ebf79abfccfb0084923ff232692d58caaca5dc4eb751ce67",
+   "config.yaml": "97c6f43aa1d36bfa4567f8d24a0e84e27d583c61d7ab8520e45f5313cb73e5f4"
+  },
+  "reading_run": "Qwen3-VL-4B-Instruct-half-5dcd5c63",
+  "model": "4b6dedfaad5de6375902d7e8e8f369906e9644b9ddba14a124c98a941c57d291",
+  "ablations": "3f78bb66d6f90840534c4f95f7f8c9ca7a92bad0702ffc9ccf7755a0b50a08a2",
+  "baseline_kind": "first",
+  "thresholds": {
+   "baseline@0.05": 0.49999936466057976,
+   "method@0.05": 0.05905449729282957,
+   "baseline@0.02": 0.9999999995392501,
+   "method@0.02": 0.15031884573292484
+  }
+ },
+ "environment": {
+  "when": "2026-12-30T12:35:31+00:00",
+  "python": "3.13.18",
+  "packages": {
+   "torch": "2.14.1+cpu",
+   "transformers": "5.27.1",
+   "datasets": "5.2.0",
+   "huggingface_hub": "2.8.0",
+   "numpy": "2.4.6",
+   "pillow": "13.0.0",
+   "matplotlib": "3.10.0"
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "name": "both",
+ "right_of_1000": {
+  "base": 894,
+  "rule": 906,
+  "order": 937,
+  "both": 952
+ },
+ "mistakes": {
+  "base": {
+   "invented subtotal": 70,
+   "invented tax": 4,
+   "invented total": 5,
+   "invented change": 3,
+   "invented cash": 8,
+   "wrong amount total": 6,
+   "wrong amount subtotal": 4,
+   "wrong amount cash": 1,
+   "missed change": 1,
+   "missed cash": 3,
+   "missed tax": 1
+  },
+  "rule": {
+   "invented subtotal": 56,
+   "missed cash": 4,
+   "missed change": 1,
+   "invented tax": 5,
+   "invented total": 6,
+   "invented change": 2,
+   "invented cash": 10,
+   "wrong amount total": 6,
+   "wrong amount subtotal": 4
+  },
+  "order": {
+   "invented subtotal": 29,
+   "missed tax": 2,
+   "missed cash": 4,
+   "missed change": 1,
+   "invented total": 6,
+   "invented cash": 5,
+   "wrong amount total": 6,
+   "invented change": 1,
+   "missed subtotal": 1,
+   "wrong amount cash": 1,
+   "invented tax": 3,
+   "wrong amount subtotal": 3,
+   "wrong amount tax": 1
+  },
+  "both": {
+   "missed cash": 4,
+   "missed change": 1,
+   "invented total": 6,
+   "invented change": 2,
+   "invented subtotal": 10,
+   "invented cash": 7,
+   "wrong amount total": 6,
+   "missed subtotal": 2,
+   "wrong amount cash": 1,
+   "invented tax": 4,
+   "wrong amount subtotal": 3,
+   "wrong amount tax": 2
+  }
+ }
+}

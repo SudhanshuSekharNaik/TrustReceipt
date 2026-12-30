@@ -1,0 +1,97 @@
+# TrustReceipt
+
+Reads five amounts from a receipt photo, gives each one a confidence from 0 to 1, and sends the doubtful ones to a person.
+Built for the Yavar Labs assignment "Know when you are wrong", on CORD v2.
+
+## Main result
+
+The test set was opened once, after everything was frozen (code `7939ed8bbca6`). 100 receipts, 500 answers per set.
+
+| | Clean: baseline | Clean: ours | Stress: baseline | Stress: ours |
+|---|---|---|---|---|
+| AURC, lower is better | 0.0433 | **0.0100** | 0.0507 | **0.0130** |
+| Coverage at the 5% target | 100.0% | 98.8% | 99.8% | 98.2% |
+| Achieved error at that threshold | 6.4% | 5.3% | 7.4% | 6.1% |
+| Coverage at the 2% target | 45.0% | 97.8% | 37.6% | 96.2% |
+| Achieved error at that threshold | 4.0% | 4.3% | 4.3% | 4.2% |
+
+Our score ranks answers clearly better than token probability. **Neither method kept its error target**, because validation was
+easier than test (2.8% of answers wrong against 6.4%), so the thresholds came out too low. The full table with 95% intervals is in
+[`report/results_table.md`](report/results_table.md).
+
+## Install
+
+Python 3.13. Tested on Linux.
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest -q          # 131 tests, no GPU and no download of CORD or the model
+```
+
+## Run on new receipts
+
+```bash
+python predict.py --images <folder> --out predictions.csv
+```
+
+Needs one GPU with 16 GB (peak 9 GB on a T4, about 10 seconds per receipt plus OCR). It also runs on a CPU, much more slowly.
+The first run downloads the open model, about 9 GB. No paid service is called.
+
+## Rebuild the results table
+
+| Command | What it does | Needs |
+|---|---|---|
+| `python reproduce.py --quick` | scores the submitted CSV files against the published labels | CPU, minutes |
+| `python reproduce.py` | reads the test receipts again, clean and stressed | 16 GB GPU, about 1 hour |
+| `python reproduce.py --scratch` | also refits the confidence model and the thresholds | 16 GB GPU, about 4 hours |
+
+Results of the last two go to `reproduced/`. Small differences in the last digits are possible on other hardware.
+
+## How it works
+
+1. **Reading A** gives the five values. Every confidence method scores these same values.
+2. **Evidence:** the model's token probabilities, a second transcription by the same model (Reading B), an independent OCR, and
+   whether the amounts add up.
+3. **Confidence:** 19 inputs go into our own logistic regression, fitted on 600 train receipts.
+4. **Decision:** accept at or above a threshold chosen on validation. Everything else goes to a person.
+
+The baseline is the probability of the first token of each value.
+
+| Path | What it holds |
+|---|---|
+| `predict.py`, `reproduce.py` | the two commands above |
+| `configs/hypotheses.md` | hypotheses and rules, with the date they were fixed |
+| `src/official.py` | label, metric and stress code from the brief, unchanged and guarded by a test |
+| `src/decoder.py`, `src/readings.py` | our decoding loop, prompts and parsers |
+| `src/ocr.py`, `src/signals.py` | OCR lines and the 19 inputs |
+| `src/confidence.py`, `src/decide.py` | logistic regression, cross-validation and thresholds |
+| `src/bootstrap.py`, `src/metrics.py`, `src/final.py`, `src/table.py` | intervals, metrics, freezing and scoring |
+| `artifacts/` | fitted model, thresholds, ablation models, split and the frozen manifest |
+| `predictions/` | the four CSV files |
+| `notebooks/` | the runs as they happened, with their outputs, and the two Kaggle notebooks that read receipts on a GPU |
+| `report/` | results table, dataset notes, accepted errors and figures |
+
+`read_part.py` and `try_prompts.py` were used in the first notebook to read train receipts and compare prompts.
+
+## Models
+
+| Model | Used for | Trained on CORD? |
+|---|---|---|
+| [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct), Apache-2.0, weights unchanged | Readings A and B | The model card does not say |
+| PP-OCRv6 small detection and recognition, and the PP-OCR v2 direction classifier, through [RapidOCR](https://github.com/RapidAI/RapidOCR), Apache-2.0 | OCR evidence | The [PP-OCRv6 report](https://arxiv.org/abs/2606.13108) does not name its training sets |
+
+If either model saw CORD in training, accuracy and confidence may look better here than on new receipts.
+
+## Data and credits
+
+- **CORD v2**, NAVER CLOVA, [CC BY 4.0](https://huggingface.co/datasets/naver-clova-ix/cord-v2). Published splits. Labels are scored as published
+  and were never edited. Figures and notebooks show CORD images.
+- **Selective prediction and its risk bound:** Geifman and El-Yaniv, [arXiv 1705.08500](https://arxiv.org/abs/1705.08500).
+- **Calibration error:** Guo and others, [arXiv 1706.04599](https://arxiv.org/abs/1706.04599).
+- **Ideas read before designing the score:** ConfBench ([2608.01792](https://arxiv.org/abs/2608.01792)), Beyond Logprobs
+  ([2606.24420](https://arxiv.org/abs/2606.24420)), VERDICT ([2610.23933](https://arxiv.org/abs/2610.23933)), FiReIQ
+  ([2611.18865](https://arxiv.org/abs/2611.18865)), and per-field selective risk control ([2608.14639](https://arxiv.org/abs/2608.14639)).
+  No code was copied from them.
+- No employer or client code or data was used.
+- AI tools were used. See the AI-use note and `AI_USE_LOG.md`.
