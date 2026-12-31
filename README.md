@@ -7,6 +7,13 @@ Built for the Yavar Labs assignment "Know when you are wrong", on CORD v2.
 
 **Live demo:** [huggingface.co/spaces/sudhanshu388/TrustReceipt](https://huggingface.co/spaces/sudhanshu388/TrustReceipt). An extra, not part of the measured results. The first reading can be slow. If it says the guest quota is reached, sign in with a free Hugging Face account.
 
+![The demo reading a made-up receipt](docs/demo.png)
+
+*The live demo reading a made-up sample receipt.*
+
+**In short:** on clean receipts our score cut AURC by 76.9% against token probability (0.0433 to 0.0100), and by 74.4% on stressed ones
+(0.0507 to 0.0130). It accepted 98.8% of clean answers at the 5% target with 5.3% error, so it narrowly missed that target.
+
 ## Main result
 
 The test set was opened once, after everything was frozen (code `7939ed8bbca6`). 100 receipts, 500 answers per set.
