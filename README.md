@@ -5,6 +5,8 @@ Built for the Yavar Labs assignment "Know when you are wrong", on CORD v2.
 
 **Read first:** [report (3 pages, PDF)](report/TrustReceipt_report.pdf), [architecture](docs/architecture.md), [AI-use note](AI_USE.md).
 
+**Live demo:** [huggingface.co/spaces/sudhanshu388/TrustReceipt](https://huggingface.co/spaces/sudhanshu388/TrustReceipt). An extra, not part of the measured results. The first reading can be slow.
+
 ## Main result
 
 The test set was opened once, after everything was frozen (code `7939ed8bbca6`). 100 receipts, 500 answers per set.
