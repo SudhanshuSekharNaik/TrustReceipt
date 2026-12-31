@@ -5,7 +5,7 @@ Built for the Yavar Labs assignment "Know when you are wrong", on CORD v2.
 
 **Read first:** [report (3 pages, PDF)](report/TrustReceipt_report.pdf), [architecture](docs/architecture.md), [AI-use note](AI_USE.md).
 
-**Live demo:** [huggingface.co/spaces/sudhanshu388/TrustReceipt](https://huggingface.co/spaces/sudhanshu388/TrustReceipt). An extra, not part of the measured results. The first reading can be slow.
+**Live demo:** [huggingface.co/spaces/sudhanshu388/TrustReceipt](https://huggingface.co/spaces/sudhanshu388/TrustReceipt). An extra, not part of the measured results. The first reading can be slow. If it says the guest quota is reached, sign in with a free Hugging Face account.
 
 ## Main result
 
