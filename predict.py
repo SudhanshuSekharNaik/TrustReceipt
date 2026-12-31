@@ -76,12 +76,17 @@ def main(argv=None, decoder=None):
                 print(f"{path.name}: cannot open ({error})", file=sys.stderr)
                 answers = [(field, "", 0.0) for field in FIELDS]
             else:
-                answers = read_one(decoder, img, model)
+                try:
+                    answers = read_one(decoder, img, model)
+                except FloatingPointError as error:                        # the model broke on this image: same treatment
+                    failed += 1
+                    print(f"{path.name}: could not be read ({error})", file=sys.stderr)
+                    answers = [(field, "", 0.0) for field in FIELDS]
             for field, value, c in answers:
                 w.writerow([name, field, value, repr(c), bool(accept([c], limit)[0])])
             f.flush()                                                      # a stopped run keeps what is finished
             print(f"{k}/{len(files)} {path.name}", flush=True)
-    print(f"Wrote {5 * len(files)} rows to {a.out}" + (f". {failed} files could not be opened" if failed else ""))
+    print(f"Wrote {5 * len(files)} rows to {a.out}" + (f". {failed} files could not be read" if failed else ""))
 
 
 if __name__ == "__main__":

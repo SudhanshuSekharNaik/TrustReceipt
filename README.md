@@ -11,7 +11,7 @@ Built for the Yavar Labs assignment "Know when you are wrong", on CORD v2.
 
 *The live demo reading a made-up sample receipt.*
 
-**In short:** on clean receipts our score cut AURC by 76.9% against token probability (0.0433 to 0.0100), and by 74.4% on stressed ones
+**In short:** on clean receipts our score cut AURC by 76.9% against token probability (0.0433 to 0.0100), and by 74.3% on stressed ones
 (0.0507 to 0.0130). It accepted 98.8% of clean answers at the 5% target with 5.3% error, so it narrowly missed that target.
 
 ## Main result
@@ -37,7 +37,7 @@ Python 3.13. Tested on Linux.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q          # 131 tests, no GPU and no download of CORD or the model
+python -m pytest -q          # 132 tests, no GPU and no download of CORD or the model
 ```
 
 ## Run on new receipts
@@ -55,7 +55,7 @@ Try it on the made-up receipts in [`samples/`](samples/README.md):
 python predict.py --images samples --out sample_predictions.csv
 ```
 
-An image that cannot be opened gives five blanks with confidence 0, which go to a person.
+An image that cannot be opened or read gives five blanks with confidence 0, which go to a person.
 
 ## Demo
 
@@ -72,7 +72,11 @@ decision and what each check says. Run it on Kaggle or Colab with a T4 GPU. Its 
 
 Results of the last two go to `reproduced/`. On other hardware or library versions the OCR can read a character
 differently, so a few confidences may change noticeably. In a fresh install on a T4, `--quick` gave the submitted table exactly. All 25
-values we re-read with `predict.py` were the same, and 2 of 25 confidences moved, one from 0.975 to 0.595.
+values we re-read with `predict.py` were the same, and 2 of 25 confidences moved, one from 0.975 to 0.595. That run used
+`notebooks/kaggle_final_check.ipynb`, which is included without its saved output.
+
+These commands rebuild the main table only. The hypothesis tests, the ablation and the look-alike check are in
+`notebooks/4_final_test.ipynb`, with their outputs, and their numbers are in `artifacts/phase_10_test.json`.
 
 ## How it works
 
@@ -92,7 +96,7 @@ The baseline is the probability of the first token of each value.
 | Path | What it holds |
 |---|---|
 | `predict.py`, `reproduce.py` | the two commands above |
-| `configs/hypotheses.md` | hypotheses and rules, with the date they were fixed |
+| `configs/hypotheses.md` | hypotheses and rules. Fixed in notebook 1, before Git was used, so the Git dates are later |
 | `src/official.py` | label, metric and stress code from the brief, unchanged and guarded by a test |
 | `src/decoder.py`, `src/readings.py` | our decoding loop, prompts and parsers |
 | `src/ocr.py`, `src/signals.py` | OCR lines and the 19 inputs |
@@ -100,7 +104,7 @@ The baseline is the probability of the first token of each value.
 | `src/bootstrap.py`, `src/metrics.py`, `src/final.py`, `src/table.py` | intervals, metrics, freezing and scoring |
 | `artifacts/` | fitted model, thresholds, ablation models, split and the frozen manifest |
 | `predictions/` | the four CSV files |
-| `notebooks/` | the runs as they happened, with their outputs, the two Kaggle notebooks that read receipts on a GPU, the demo and the fresh-install check |
+| `notebooks/` | notebooks 1 to 4 are the runs with their outputs. The two Kaggle reading notebooks, the fresh-install check and the demo are included as code only, without saved outputs |
 | `samples/` | four made-up receipts with their correct answers |
 | `report/` | results table, dataset notes, accepted errors and figures |
 
@@ -123,7 +127,9 @@ If either model saw CORD in training, accuracy and confidence may look better he
 - **Calibration error:** Guo and others, [arXiv 1706.04599](https://arxiv.org/abs/1706.04599).
 - **Ideas read before designing the score:** ConfBench ([2608.01792](https://arxiv.org/abs/2608.01792)), Beyond Logprobs
   ([2606.24420](https://arxiv.org/abs/2606.24420)), VERDICT ([2610.23933](https://arxiv.org/abs/2610.23933)), FiReIQ
-  ([2611.18865](https://arxiv.org/abs/2611.18865)), and per-field selective risk control ([2608.14639](https://arxiv.org/abs/2608.14639)).
+  ([2611.18865](https://arxiv.org/abs/2611.18865)), per-field selective risk control ([2608.14639](https://arxiv.org/abs/2608.14639)),
+  and two studies by Ferdous of confidence in small vision-language models on degraded images
+  ([2607.22034](https://arxiv.org/abs/2607.22034), [2607.24440](https://arxiv.org/abs/2607.24440)).
   No code was copied from them.
 - No employer or client code or data was used.
 - AI tools were used. See [`AI_USE.md`](AI_USE.md).
