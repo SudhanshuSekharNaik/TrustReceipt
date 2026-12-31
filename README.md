@@ -5,11 +5,14 @@ Built for the Yavar Labs assignment "Know when you are wrong", on CORD v2.
 
 **Read first:** [report (3 pages, PDF)](report/TrustReceipt_report.pdf), [architecture](docs/architecture.md), [AI-use note](AI_USE.md).
 
-**Live demo:** [huggingface.co/spaces/sudhanshu388/TrustReceipt](https://huggingface.co/spaces/sudhanshu388/TrustReceipt). An extra, not part of the measured results. The first reading can be slow. If it says the guest quota is reached, sign in with a free Hugging Face account.
+**Live demo:** [huggingface.co/spaces/sudhanshu388/TrustReceipt](https://huggingface.co/spaces/sudhanshu388/TrustReceipt). An extra, not part of the measured results.
+The four sample receipts open at once. Your own photo needs a free GPU, which Hugging Face limits to a few readings a day for each visitor.
+The website starts with a more careful threshold than the submitted one and can suggest a correction. Both were added after the test
+and measured on train receipts only ([`follow-up` branch](https://github.com/SudhanshuSekharNaik/TrustReceipt/tree/follow-up/experiments)). The submitted 5% and 2% settings can be chosen there too.
 
-![The demo reading a made-up receipt](docs/demo.png)
+![The demo warning that a made-up receipt does not add up](docs/demo.png)
 
-*The live demo reading a made-up sample receipt.*
+*The live demo with a made-up receipt. Its printed change is wrong on purpose, and the demo says so.*
 
 **In short:** on clean receipts our score cut AURC by 76.9% against token probability (0.0433 to 0.0100), and by 74.3% on stressed ones
 (0.0507 to 0.0130). It accepted 98.8% of clean answers at the 5% target with 5.3% error, so it narrowly missed that target.
@@ -83,7 +86,6 @@ These commands rebuild the main table only. The hypothesis tests, the ablation a
 ![Architecture](docs/architecture.png)
 
 Blue: existing models, used unchanged. Orange: written for this project. Details: [docs/architecture.md](docs/architecture.md).
-
 
 1. **Reading A** gives the five values. Every confidence method scores these same values.
 2. **Evidence:** the model's token probabilities, a second transcription by the same model (Reading B), an independent OCR, and
