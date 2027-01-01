@@ -30,8 +30,25 @@ The test set was opened once, after everything was frozen (code `7939ed8bbca6`).
 | Achieved error at that threshold | 4.0% | 4.3% | 4.3% | 4.2% |
 
 Our score ranks answers clearly better than token probability. **Neither method kept its error target**, because validation was
-easier than test (2.8% of answers wrong against 6.4%), so the thresholds came out too low. The full table with 95% intervals is in
+easier than test (2.8% of answers wrong against 6.4%) and our rule had no safety margin, so the thresholds came out too low. The full table with 95% intervals is in
 [`report/results_table.md`](report/results_table.md).
+
+## After the test
+
+This is **not part of the result above**. It was done after the test, so it cannot be judged on the test set. Everything here is measured
+on the 800 train receipts, and each one was read and scored by models that had not learned from it.
+
+| | Submitted | With a blank step | Qwen retrained (LoRA) |
+|---|---|---|---|
+| Wrong answers, of 4,000 | 238 | 178 | **118** |
+| AURC | 0.0100 | 0.0083 | **0.0038** |
+| 5% target: accepted, error | 96.9%, 3.9% | 98.6%, 3.9% | **99.9%, 3.0%** |
+| 2% target: accepted, error | 70.5%, 1.2% | 61.2%, 1.3% | **92.2%, 1.2%** |
+
+The two target rows use a stricter threshold rule for all three systems, chosen on 400 receipts and checked on the others, 200 times.
+Retraining raised accuracy by 3.0 points over the submitted reader (95% interval 2.3 to 3.8). The rule for keeping it was written first,
+and it ran once. It still needs new receipts. The code, and the ideas that did not work, are on the
+[`follow-up` branch](https://github.com/SudhanshuSekharNaik/TrustReceipt/tree/follow-up/experiments).
 
 ## Install
 
@@ -116,7 +133,7 @@ The baseline is the probability of the first token of each value.
 
 | Model | Used for | Trained on CORD? |
 |---|---|---|
-| [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct), Apache-2.0, weights unchanged | Readings A and B | The model card does not say |
+| [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct), Apache-2.0, weights unchanged in the submitted system | Readings A and B | The model card does not say |
 | PP-OCRv6 small detection and recognition, and the PP-OCR v2 direction classifier, through [RapidOCR](https://github.com/RapidAI/RapidOCR), Apache-2.0 | OCR evidence | The [PP-OCRv6 report](https://arxiv.org/abs/2606.13108) does not name its training sets |
 
 If either model saw CORD in training, accuracy and confidence may look better here than on new receipts.
