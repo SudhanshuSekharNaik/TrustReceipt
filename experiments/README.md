@@ -1,6 +1,9 @@
 # Follow-up experiments
 
-Done **after** the submitted results were final. They change none of the submitted values, models, thresholds or results. They use CORD train part C (600 receipts) and made-up data. Validation and test are not used.
+Done **after** the submitted results were final. They change none of the submitted values, models, thresholds or results. They use CORD train receipts and made-up data: parts 1 to 5 mostly part C (600 receipts), part 6 all 800. Validation and test are not used.
+
+**In short:** retraining Qwen halved the wrong answers (238 to 118 of 4,000), and at the 2% target the system accepted 92.2% instead of 70.5% (part 6).
+
 The ideas came from looking at the test results, so the test set cannot be used to judge them. They still need new receipts.
 
 ## 1. A threshold that keeps its target (`threshold/`)
@@ -25,6 +28,7 @@ A threshold was chosen on some receipts and checked on the others, 200 times. Ev
 | 2% | 400 receipts | careful | 58.0% | 1.2% | 94.5% |
 
 - More receipts alone do not help the plain rule. A safety margin does.
+- A margin alone would not have saved the submitted system either. On the easy validation set the careful rule still accepted 99.6%. It needs more receipts, as hard as the new ones, and a margin.
 - With 400 receipts to choose on, fewer are left to check on, so those errors vary more.
 - From all 600 receipts, the careful rule gives a threshold of **0.3220** for 5% (submitted: 0.0591) and 0.9622 for 2% (submitted: 0.1503).
 - The 2% target is still costly. It needs fewer mistakes, not only a better threshold.
@@ -41,10 +45,82 @@ On part C it made 19 suggestions on 18 receipts, among 190 wrong amounts: 18 rig
 
 ## 3. A second reader from another model family (`second_reader/`)
 
-The code is ready but **has not been run yet**, so there is no result.
+The code is here, but there is no result to report.
+
+## 4. What kind of mistakes are left? (`error_types/`)
+
+Each of the 190 wrong answers on part C was sorted by a fixed rule, with the OCR lines as evidence.
+
+| Kind | Answers |
+|---|---|
+| Wrong line used | 99 |
+| Possible label problem | 24 |
+| Digit misread | 23 |
+| Printed amount missed | 23 |
+| Amount invented | 6 |
+| Another line of the same field | 5 |
+| Other | 10 |
+
+Of the 99 wrong-line answers, 81 have a **blank label**: Qwen gave an amount where nothing should be given. That led to parts 5 and 6. Two new inputs for the confidence score were also tried here (AURC change -0.0013, 95% interval -0.0046 to +0.0006), so they were dropped.
+
+## 5. Learning when to leave a field blank (`blank_step/`)
+
+A small logistic regression may change an amount to blank. It never writes an amount. The rule for keeping it was fixed first: accuracy must rise on part C with the whole 95% interval above zero, and must not fall on part R.
+
+| | Before | After | Change |
+|---|---|---|---|
+| Part C, 600 receipts, cross-validated | 93.7% | 95.3% | +1.6 points (+1.0 to +2.3), 62 fixed, 14 broken |
+| Part R, 200 receipts, used once | 95.2% | 96.6% | +1.4 points (+0.2 to +2.6), 21 fixed, 7 broken |
+
+**Kept.** It did not help the 2% target: 55.4% accepted, against 58.0% before. Part R had been used earlier to choose the prompt.
+
+## 6. Retraining Qwen with LoRA (`retrain/`)
+
+The 800 train receipts were cut into two halves, with look-alikes kept together. One Qwen learned from each half and read the other, so every receipt was read by a model that never saw it. Qwen's own weights stay frozen. `lora.py` adds small trained corrections to its attention layers. It took about 73 minutes of training for each half on a T4, with a peak of 10.3 GB.
+
+Fixed first: the settings (rank 16, 3 passes, step size 1e-4), one run, and the rule. It had to beat part 5, not just the submitted reader: accuracy up with the whole 95% interval above zero, and AURC not worse.
+
+| | Submitted | Blank step | Retrained |
+|---|---|---|---|
+| Wrong, of 4,000 | 238 | 178 | **118** |
+| Accuracy | 94.0% | 95.5% | **97.0%** |
+| AURC | 0.0100 | 0.0083 | **0.0038** |
+| Wrong: subtotal, tax, total, cash, change | 63, 62, 52, 46, 15 | 51, 37, 45, 32, 13 | 43, 21, 27, 22, 5 |
+| 5% target: accepted, error, kept the target | 96.9%, 3.9%, 93% of tries | 98.6%, 3.9%, 93% | 99.9%, 3.0%, 100% |
+| 2% target: accepted, error, kept the target | 70.5%, 1.2%, 98% of tries | 61.2%, 1.3%, 98% | 92.2%, 1.2%, 98% |
+
+| Retrained, compared with | Fixed / broken | Accuracy | AURC |
+|---|---|---|---|
+| Submitted | 145 / 25 | +3.0 points (+2.3 to +3.8) | -0.0062 (-0.0093 to -0.0036) |
+| Blank step | 82 / 22 | +1.5 points (+1.0 to +2.1) | -0.0045 (-0.0065 to -0.0027) |
+
+**Kept.** The target rows use the careful rule from part 1, chosen on 400 receipts and checked on the others, 200 times.
+
+**Limits**
+- It is one training run. The intervals cover the choice of receipts, not the luck of that run.
+- All receipts come from CORD, so the model also learned CORD's labelling habits. New receipts of another kind may gain less.
+- Some of its most confident mistakes look like label problems. On receipt 421 the tax label is 104818 and the model said 4,818. Labels were not changed.
+- The prompt had been chosen on 200 of these receipts.
+- Accepting nothing counts as keeping the target. At 2% that happened in 5% of tries for the submitted reader, 22% for the blank step, and never for the retrained one.
+
+**Run it.** First get the submitted readings of train (notebook 1) into the cache folder. Then:
+
+```bash
+python -m pytest -q experiments                                          # 39 tests, no GPU
+python experiments/blank_step/try_blank.py blank_step.json               # no GPU
+python experiments/retrain/halves.py --out retrain                       # makes the two halves
+python experiments/retrain/train_read.py --out retrain                   # 16 GB GPU, about 4 hours on one T4
+python experiments/retrain/compare_retrain.py retrain retrain.json       # no GPU
+```
+
+## 7. Tried and dropped
+
+- **Enlarging the whole payment block** and asking Qwen again: accuracy fell.
+- **Cutting out single lines** and reading each one: on part R no rule for changing an amount was reliable enough (the three rules fixed 3, 7 and 7 answers and broke just as many). As evidence for the confidence it was not clearly better (AURC change 95% interval -0.0040 to +0.0003).
 
 ## Papers
 
+- Hu and others, LoRA: [2106.09685](https://arxiv.org/abs/2106.09685)
 - Geifman and El-Yaniv, selective classification with a risk bound: [1705.08500](https://arxiv.org/abs/1705.08500)
 - Angelopoulos and others, Learn then Test: [2110.01052](https://arxiv.org/abs/2110.01052)
 - Waudby-Smith and Ramdas, estimating means by betting: [2010.09686](https://arxiv.org/abs/2010.09686)
