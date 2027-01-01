@@ -44,6 +44,26 @@ def test_predict_writes_the_asked_columns_and_survives_a_bad_file(ready):
     assert all(r["value"] == "" and float(r["confidence"]) == 0 and r["accepted"] == "False" for r in rows[15:])
 
 
+def test_predict_goes_on_after_the_model_breaks_on_one_image(ready, monkeypatch):
+    folder, good = ready / "photos", readings.read_receipt
+    folder.mkdir()
+    for name in ("a", "b"):
+        data.image_of(dataset(1)[0]).save(folder / f"{name}.png")
+    calls = []
+
+    def breaks_once(dec, img):
+        calls.append(1)
+        if len(calls) == 1:
+            raise FloatingPointError("non-finite")
+        return good(dec, img)
+    monkeypatch.setattr(readings, "read_receipt", breaks_once)
+    predict.main(["--images", str(folder), "--out", str(ready / "p.csv")], decoder=object())
+    rows = list(csv.DictReader(open(ready / "p.csv", encoding="utf-8")))
+    assert len(rows) == 10
+    assert all(r["value"] == "" and float(r["confidence"]) == 0 and r["accepted"] == "False" for r in rows if r["receipt_id"] == "a")
+    assert all(r["value"] for r in rows if r["receipt_id"] == "b")
+
+
 def test_predict_says_so_when_there_are_no_images(tmp_path):
     with pytest.raises(SystemExit, match="No images"):
         predict.main(["--images", str(tmp_path)])

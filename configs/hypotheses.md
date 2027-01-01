@@ -1,6 +1,6 @@
 # Hypotheses and fixed rules
 
-Committed on: 2026-12-30 (after a first test on part R; before part C, validation or test was read)
+Fixed on: 2026-12-30, in notebook 1 before Git was used (after a first test on part R; before part C, validation or test was read)
 
 ## Hypotheses
 
