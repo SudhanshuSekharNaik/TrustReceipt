@@ -5,6 +5,8 @@ Built for the Yavar Labs assignment "Know when you are wrong", on CORD v2.
 
 **Read first:** [report (3 pages, PDF)](report/TrustReceipt_report.pdf), [architecture](docs/architecture.md), [AI-use note](AI_USE.md).
 
+**Demo video:** [1.5 minutes, a real recording of the website](https://youtu.be/K95Whcu5HL8). It shows four CORD test receipts, picked to show right and wrong answers.
+
 **Live demo:** [huggingface.co/spaces/sudhanshu388/TrustReceipt](https://huggingface.co/spaces/sudhanshu388/TrustReceipt). An extra, not part of the measured results.
 The four sample receipts open at once. Your own photo needs a free GPU, which Hugging Face limits to a few readings a day for each visitor.
 The website starts with a more careful threshold than the submitted one and can suggest a correction. Both were added after the test
